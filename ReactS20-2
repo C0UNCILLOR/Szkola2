@@ -1,0 +1,45 @@
+import { useState } from "react";
+import "bootstrap/dist/css/bootstrap.min.css";
+
+const kursy = [
+  "Programowanie w C#",
+  "Angular dla początkujących",
+  "Kurs Django",
+];
+
+export default function App() {
+  const [imie, setImie] = useState("");
+  const [numer, setNumer] = useState(1);
+
+  const zapisz = (e) => {
+    e.preventDefault();
+    const kurs = kursy[numer - 1];
+    console.log(`${imie} zapisał(a) się na kurs: ${kurs}`);
+  };
+
+  return (
+    <div className="container mt-4">
+      <h2>Liczba kursów: {kursy.length}</h2>
+      <ol>
+        {kursy.map((k, i) => <li key={i}>{k}</li>)}
+      </ol>
+
+      <form onSubmit={zapisz}>
+        <div className="mb-3">
+          <label className="form-label">Imię i nazwisko</label>
+          <input className="form-control" value={imie}
+                 onChange={(e) => setImie(e.target.value)} />
+        </div>
+        <div className="mb-3">
+          <label className="form-label">Numer kursu</label>
+          <input type="number" className="form-control"
+                 min="1" max={kursy.length} value={numer}
+                 onChange={(e) => setNumer(Number(e.target.value))} />
+        </div>
+        <button type="submit" className="btn btn-primary">
+          Zapisz do kursu
+        </button>
+      </form>
+    </div>
+  );
+}
